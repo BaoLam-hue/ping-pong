@@ -1,0 +1,64 @@
+[gd_scene load_steps=7 format=3 uid="uid://d1w0js1c81q1j"]
+
+[ext_resource type="Script" uid="uid://1s7i6cnjibrv" path="res://script/main.gd" id="1_itxqv"]
+[ext_resource type="PackedScene" uid="uid://b3yg2t1evp702" path="res://scene/character.tscn" id="2_v0l8b"]
+[ext_resource type="PackedScene" uid="uid://b80db0ko24cf7" path="res://scene/ball.tscn" id="3_wp4xf"]
+[ext_resource type="PackedScene" uid="uid://ffqeyf4gj3pa" path="res://scene/time_limit.tscn" id="4_brvut"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v0l8b"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wp4xf"]
+friction = 0.0
+bounce = 1.0
+
+[node name="Main" type="Node2D"]
+z_index = -1
+script = ExtResource("1_itxqv")
+
+[node name="Player 1" parent="." groups=["paddles"] instance=ExtResource("2_v0l8b")]
+position = Vector2(40, 40)
+motion_mode = 1
+platform_wall_layers = 255
+move_up = "L_up"
+move_down = "L_down"
+
+[node name="Player 2" parent="." groups=["paddles"] instance=ExtResource("2_v0l8b")]
+position = Vector2(940, 40)
+motion_mode = 1
+platform_wall_layers = 255
+move_up = "R_up"
+move_down = "R_down"
+
+[node name="Ball" parent="." instance=ExtResource("3_wp4xf")]
+
+[node name="TimeLimit" parent="." instance=ExtResource("4_brvut")]
+z_index = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 480.0
+offset_right = 520.0
+offset_bottom = 69.0
+grow_horizontal = 2
+size_flags_horizontal = 0
+
+[node name="Background" type="Panel" parent="."]
+z_index = -1
+offset_right = 1000.0
+offset_bottom = 600.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_v0l8b")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_wp4xf")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+build_mode = 1
+polygon = PackedVector2Array(0, 0, 1000, 0, 0, 0)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_wp4xf")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D2"]
+build_mode = 1
+polygon = PackedVector2Array(0, 600, 1000, 600, 0, 600)

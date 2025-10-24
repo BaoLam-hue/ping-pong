@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://ffqeyf4gj3pa"]
+
+[ext_resource type="Script" uid="uid://6fn2t1ey3xhs" path="res://label.gd" id="1_shouv"]
+
+[node name="TimeLimit" type="Label"]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 1
+script = ExtResource("1_shouv")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

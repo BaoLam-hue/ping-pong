@@ -1,0 +1,67 @@
+[gd_scene load_steps=3 format=3 uid="uid://d02vmbetifrvg"]
+
+[ext_resource type="Script" uid="uid://bi382s0a2vsr3" path="res://script/player_who_win.gd" id="1_py16w"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_flw5i"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+
+[node name="PlayerWhoWin" type="CanvasLayer"]
+script = ExtResource("1_py16w")
+
+[node name="WhoWinLabel" type="Label" parent="."]
+z_index = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -109.0
+offset_top = -82.0
+offset_right = 109.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "PLAYER ... WIN!"
+horizontal_alignment = 1
+
+[node name="BackgroundPanel" type="Panel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -150.0
+offset_right = 200.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_flw5i")
+
+[node name="Button" type="Button" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -91.0
+offset_top = -269.0
+offset_right = 91.0
+offset_bottom = -219.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 30
+text = "PLAY AGAIN"
+
+[connection signal="button_up" from="Button" to="." method="_on_button_button_up"]
